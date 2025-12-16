@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Sign Up</title>
+    <style>
+        /* Global Reset and Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Epilogue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Form Container Styling */
+        .signup {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .signup h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        /* Styling for Django Form Fields (Inputs) */
+        /* Note: Since you're not passing the form through a wrapper like <p>, 
+           the label and input need to be wrapped or the CSS needs to handle spacing. */
+        .signup .form-field {
+             margin-bottom: 16px; /* Group label and input with spacing */
+        }
+        
+        .signup label {
+            /* Styles the label text */
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #4a4a4a;
+        }
+        
+        .signup input[type="text"],
+        .signup input[type="email"],
+        .signup input[type="password"] {
+            /* Styles the input box */
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d5d5d5;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Epilogue', sans-serif;
+            transition: all 0.2s;
+        }
+        
+        .signup input[type="text"]:focus,
+        .signup input[type="email"]:focus,
+        .signup input[type="password"]:focus {
+            outline: none;
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Button Styling */
+        .signup button[type="submit"] {
+            width: 100%;
+            padding: 12px 20px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 16px; 
+        }
+
+        .signup button[type="submit"]:hover {
+            background: #2a2a2a;
+        }
+        
+        /* Error list styling */
+        .errorlist {
+            list-style: none;
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 4px; /* Added spacing to avoid colliding with next field */
+            padding-left: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="post" class="signup">
+        <h1>Create Your Account</h1> 
+        {% csrf_token %}
+
+        <div class="form-field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+
+        <div class="form-field">
+            {{ form.first_name.label_tag }}
+            {{ form.first_name }}
+        </div>
+
+        <div class="form-field">
+            {{ form.last_name.label_tag }}
+            {{ form.last_name }}
+        </div>
+
+        <div class="form-field">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+        </div>
+
+        <div class="form-field">
+            {{ form.password1.label_tag }}
+            {{ form.password1 }}
+        </div>
+
+        <div class="form-field">
+            {{ form.password2.label_tag }}
+            {{ form.password2 }}
+        </div>
+        
+        <button type="submit">Sign Up</button>
+    </form>
+</body>
+</html>

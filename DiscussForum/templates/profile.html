@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Epilogue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .profile-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .profile-info p {
+            font-size: 15px;
+            color: #4a4a4a;
+        }
+
+        .profile-info strong {
+            color: #1a1a1a;
+            font-weight: 600;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .tab-link {
+            flex: 1;
+            text-align: center;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #6a6a6a;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .tab-link:hover {
+            color: #1a1a1a;
+            background: #f5f5f5;
+        }
+
+        .tab-link.active {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        /* Posts Container */
+            .posts-container {
+                background: white;
+                border: 1px solid #e5e5e5;
+                border-radius: 8px;
+                padding: 24px;
+            }
+
+        .post {
+            padding: 20px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            background: #fafafa;
+            transition: all 0.2s;
+        }
+
+        .post:hover {
+            border-color: #d5d5d5;
+            background: white;
+        }
+
+        .post:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-link {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 4px 12px;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .category-link:hover {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .post h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .post-body {
+            font-size: 15px;
+            color: #4a4a4a;
+            margin-bottom: 16px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #8a8a8a;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Action Buttons */
+        .post-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-link {
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: 1px solid #d5d5d5;
+        }
+
+        .edit-link {
+            color: #4a4a4a;
+            background: white;
+        }
+
+        .edit-link:hover {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .delete-link {
+            color: #d32f2f;
+            background: white;
+            border-color: #d32f2f;
+        }
+
+        .delete-link:hover {
+            background: #d32f2f;
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8a8a8a;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .profile-header {
+                padding: 24px;
+            }
+
+            .profile-header h1 {
+                font-size: 24px;
+            }
+
+            .tab-navigation {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .post {
+                padding: 16px;
+            }
+
+            .post h2 {
+                font-size: 18px;
+            }
+
+            .post-actions {
+                flex-direction: column;
+            }
+
+            .action-link {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <h1>Profile</h1>
+            <div class="profile-info">
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <a href="?tab=posts" class="tab-link {% if active_tab == 'posts' %}active{% endif %}">Posts</a>
+            <a href="?tab=replies" class="tab-link {% if active_tab == 'replies' %}active{% endif %}">Comments</a>
+        </div>
+
+        <!-- Posts Container -->
+        <div class="posts-container">
+            {% if profiles %}
+               {% for profile in profiles %}
+                <div class="post">
+                    {% if active_tab == 'posts' %}
+                        <!-- Show post information -->
+                        <a class="category-link" href="{% url 'tech' profile.category.id %}">
+                            {{ profile.category.category_name }}
+                        </a>
+                        <h2>{{ profile.title }}</h2>
+                        <p class="post-body">{{ profile.body }}</p>
+                    {% else %}
+                        <!-- Show comment information -->
+                        <a class="category-link" href="{% url 'tech' profile.post.category.id %}">
+                            {{ profile.post.category.category_name }}
+                        </a>
+                        <h2>Comment on: {{ profile.post.title }}</h2>
+                        <p class="post-body">{{ profile.comment }}</p>
+                    {% endif %}
+                    
+                    <div class="post-meta">
+                        <span>{{ profile.date|date:"M d, Y" }}</span>
+                        <span>•</span>
+                        <span>by {{ profile.author }}</span>
+                    </div>
+
+                    {% if active_tab == 'posts' %}
+                        <div class="action-link">
+                            <a class="edit-link" href="{% url 'edit' profile.id %}">Edit</a>
+                            <a class="delete-link" href="{% url 'delete' profile.id %}">Delete</a>
+                        </div>
+                    {% else %}
+                        <a class="edit-link" href="{% url 'editcomms' profile.id %}">Edit</a>
+                        <a class="delete-link" href="{% url 'deletecomms' profile.id %}">Delete</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>No {% if active_tab == 'replies' %}comments{% else %}posts{% endif %} yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

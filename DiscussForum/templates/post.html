@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>{{ posts.title }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Epilogue' sans-serif;
+
+        }
+
+        body {
+            font-family: 'Epilogue' sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Post Header */
+        .post-header {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        .post-body {
+            font-size: 16px;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #6a6a6a;
+            padding-top: 16px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .comments-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+        }
+
+        /* Comment Thread */
+        .comment {
+            padding: 16px 0;
+            border-left: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .comment:hover {
+            {% comment %} border-left-color: #1a1a1a; {% endcomment %}
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1a1a1a;
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: #8a8a8a;
+        }
+
+        .comment-body {
+            font-size: 15px;
+            color: #2a2a2a;
+            margin-bottom: 12px;
+            padding-left: 2px;
+        }
+
+        /* Reply Button */
+        .reply-btn {
+            background: transparent;
+            border: 1px solid #d5d5d5;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #4a4a4a;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+
+        .reply-btn:hover {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        /* Nested Replies */
+        .reply-thread {
+            margin-left: 32px;
+            padding-left: 20px;
+            border-left: 2px solid #e5e5e5;
+            margin-top: 12px;
+        }
+
+        .nested-reply {
+            margin-left: 32px;
+            padding-left: 20px;
+            border-left: 2px solid #f0f0f0;
+            margin-top: 12px;
+        }
+
+        /* Forms */
+        .reply-form, .comment-form {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d5d5d5;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1a1a1a;
+        }
+
+        .form-input::placeholder {
+            color: #9a9a9a;
+        }
+
+        .submit-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #2a2a2a;
+        }
+
+        /* New Comment Form */
+        .new-comment-section {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .new-comment-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        /* Dividers */
+        .comment-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Post Header -->
+        <div class="post-header">
+            <h1 class="post-title">{{ posts.title }}</h1>
+            <div class="post-body">{{ posts.body }}</div>
+            <div class="post-meta">
+                <span class="post-author">{{ posts.author }}</span>
+                <span>•</span>
+                <span>{{ posts.date|date:"M d, Y" }}</span>
+                <a style="display:block; color: black;"href="{% url 'home' %}" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+            <h2 class="comments-title">Discussion</h2>
+            {% for comment in comments %}
+                <div class="comment">
+                    <div class="comment-header">
+                        <span class="comment-author">{{ comment.author }}</span>
+                        <span class="comment-date">{{ comment.date|timesince }} ago</span>
+                    </div>
+                    <div class="comment-body">{{ comment.comment }}</div>
+                    <button class="reply-btn" data-comment-id="{{ comment.id }}">Reply</button>
+                    
+                    <form action="" method="post" id="reply-form-{{ comment.id }}" class="reply-form" style="display: none;">
+                        {% csrf_token %}
+                        <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                        <input type="text" name="comment" class="form-input" placeholder="Write a reply..." required>
+                        <button type="submit" class="submit-btn">Post Reply</button>
+                    </form>
+
+                    <!-- Nested Replies -->
+                    {% for reply in comment.replies.all %}
+                        <div class="reply-thread">
+                            <div class="comment-header">
+                                <span class="comment-author">{{ reply.author }}</span>
+                                <span class="comment-date">{{ reply.date|timesince }} ago</span>
+                            </div>
+                            <div class="comment-body">{{ reply.comment }}</div>
+                            <button class="reply-btn" data-comment-id="{{ reply.id }}">Reply</button>
+                            
+                            <form action="" method="post" id="reply-form-{{ reply.id }}" class="reply-form" style="display: none;">
+                                {% csrf_token %}
+                                <input type="hidden" name="parent_id" value="{{ reply.id }}">
+                                <input type="text" name="comment" class="form-input" placeholder="Write a reply..." required>
+                                <button type="submit" class="submit-btn">Post Reply</button>
+                            </form>
+
+                            <!-- Deeply Nested Replies -->
+                            {% for rep in reply.replies.all %}
+                                <div class="nested-reply">
+                                    <div class="comment-header">
+                                        <span class="comment-author">{{ rep.author }}</span>
+                                        <span class="comment-date">{{ rep.date|timesince }} ago</span>
+                                    </div>
+                                    <div class="comment-body">{{ rep.comment }}</div>
+                                    <button class="reply-btn" data-comment-id="{{ rep.id }}">Reply</button>
+                                    
+                                    <form action="" method="post" id="reply-form-{{ rep.id }}" class="reply-form" style="display: none;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="parent_id" value="{{ rep.id }}">
+                                        <input type="text" name="comment" class="form-input" placeholder="Write a reply..." required>
+                                        <button type="submit" class="submit-btn">Post Reply</button>
+                                    </form>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if not forloop.last %}
+                    <div class="comment-divider"></div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- New Comment Form -->
+        <div class="new-comment-section">
+            <h3 class="new-comment-title">Add a comment</h3>
+            <form action="" method="post">
+                {% csrf_token %}
+                <input type="text" name="comment" class="form-input" placeholder="Share your thoughts..." required>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/forum.js"></script>
+</body>
+</html>

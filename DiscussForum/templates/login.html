@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Login</title>
+    <style>
+        /* Global Reset and Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Epilogue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            display: flex; /* Centers the form vertically and horizontally */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Form Container Styling */
+        .login-form { /* Changed class name to distinguish from 'signup' */
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 40px;
+            width: 100%;
+            max-width: 360px; /* Slightly narrower for a simple login */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .login-form h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        /* Grouping for label and input */
+        .form-field { 
+             margin-bottom: 20px; 
+        }
+        
+        /* Label Styling */
+        .login-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4a4a4a;
+        }
+
+        /* Styling for Input Fields */
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d5d5d5;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Epilogue', sans-serif;
+            transition: all 0.2s;
+        }
+        
+        .login-form input[type="text"]:focus,
+        .login-form input[type="password"]:focus {
+            outline: none;
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Button Styling */
+        .login-form button[type="submit"] {
+            width: 100%;
+            padding: 12px 20px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px; 
+        }
+
+        .login-form button[type="submit"]:hover {
+            background: #2a2a2a;
+        }
+        
+        /* Error list styling */
+        .errorlist {
+            list-style: none;
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 4px; 
+            padding-left: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="post" class="login-form">
+        <h1>Sign In</h1> 
+        {% csrf_token %}
+
+        <div class="form-field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+
+        <div class="form-field">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

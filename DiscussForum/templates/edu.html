@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="posts">
+        {% for edu in edus %}
+        <div class="post">
+            <p><a class="catlink" href="">{{ edu.category.category_name }}</a></p>
+            <h2>{{edu.title}}</h2>
+            <p class="postbody">{{ edu.body }}</p>
+            <p>{{edu.date}}</p>
+            <p>written by: {{ edu.author}}</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

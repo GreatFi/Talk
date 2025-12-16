@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Make a Post</title>
+    <style>
+        /* Global Reset and Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Epilogue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            /* Light grey background similar to the profile page */
+            background: #fafafa;
+            /* Dark text color */
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* Container to center and limit width */
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* Form Wrapper - Matches the previous profile-header style */
+        .form-wrapper {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 32px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        /* Form Styling */
+        .create-form {
+            display: flex;
+            flex-direction: column;
+            /* Use a consistent gap for spacing form elements */
+            gap: 20px;
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-family: 'Epilogue', sans-serif;
+            border: 1px solid #d5d5d5;
+            border-radius: 6px;
+            color: #1a1a1a;
+            background-color: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            /* Highlight focus with a solid black border/shadow */
+            border-color: #1a1a1a;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.1);
+        }
+        
+        /* Select element specific styling for custom arrow */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 36px;
+        }
+
+
+        textarea {
+            resize: vertical;
+        }
+        
+        /* Submit Button - Primary Black Style */
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Epilogue', sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            border: 1px solid #1a1a1a;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, opacity 0.2s;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #000000;
+        }
+
+        input[type="submit"]:active {
+            opacity: 0.9;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 650px) {
+            .container {
+                margin: 20px auto;
+                padding: 16px;
+            }
+
+            .form-wrapper {
+                padding: 24px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            input[type="text"],
+            textarea,
+            select,
+            input[type="submit"] {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <h2>Make a Post</h2>
+            <form action="" method="post" class="create-form">
+                {% csrf_token %} 
+
+                <div>
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+
+                <div>
+                    <label for="content">Content:</label>
+                    <textarea id="content" name="content" rows="10" required></textarea>
+                </div>
+
+                <div>
+                    <label for="category">Select a category</label>
+                    <select name="cate" id="category" required>
+                        {% for category in categories %}
+                            <option value="{{ category.category_name }}">{{ category.category_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <input type="submit" value="Create Post">
+            </form>
+        </div>
+    </div>
+</body>
+</html>
